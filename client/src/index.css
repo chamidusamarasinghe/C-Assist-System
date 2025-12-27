@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Dark mode overrides */
+body.theme-dark {
+  background-color: #0b1220;
+  color: #e2e8f0;
+}
+body.theme-dark a { color: #93c5fd; }
+body.theme-dark h1,
+body.theme-dark h2,
+body.theme-dark h3,
+body.theme-dark h4,
+body.theme-dark h5,
+body.theme-dark h6 { color: #e5e7eb; }
+body.theme-dark .bg-white { background-color: #111827 !important; color: #e2e8f0 !important; }
+body.theme-dark .text-gray-800 { color: #e5e7eb !important; }
+body.theme-dark .text-gray-700 { color: #d1d5db !important; }
+body.theme-dark .text-gray-600 { color: #cbd5e1 !important; }
+body.theme-dark .text-gray-500 { color: #94a3b8 !important; }
+body.theme-dark .border { border-color: #1f2937 !important; }
+body.theme-dark input,
+body.theme-dark textarea,
+body.theme-dark select {
+  background-color: #0b1220;
+  color: #e2e8f0;
+  border-color: #1f2937;
+}
+body.theme-dark input::placeholder,
+body.theme-dark textarea::placeholder { color: #64748b; }
+body.theme-dark .shadow { box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+body.theme-dark .bg-gray-50 { background-color: #0b1220 !important; }
+body.theme-dark .bg-indigo-600 { background-color: #6366f1 !important; }
+body.theme-dark .bg-blue-600 { background-color: #3b82f6 !important; }
+body.theme-dark .bg-red-500 { background-color: #ef4444 !important; }
+body.theme-dark .bg-gray-400 { background-color: #4b5563 !important; }
+body.theme-dark button { color: #f8fafc; }
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Mobile responsive utilities */
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Ensure main content area doesn't overflow on mobile */
+@media (max-width: 1023px) {
+  body {
+    overflow-x: hidden;
+  }
+  
+  /* Add padding for mobile menu button */
+  .mobile-header {
+    padding-left: 4rem;
+  }
+}
+
+/* Smooth transitions for sidebar */
+aside {
+  transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+
+/* Better table responsiveness */
+table {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  table {
+    font-size: 0.875rem;
+  }
+  
+  table th,
+  table td {
+    padding: 0.5rem;
+  }
+}
